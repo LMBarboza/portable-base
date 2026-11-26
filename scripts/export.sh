@@ -94,6 +94,7 @@ else
   tar czf "$out" -C "$parent" \
     --exclude="$base/.git" \
     --exclude="$base/home/.cache" \
+    --exclude="$base/home/.config/nix/github-token.conf" \
     --exclude="$base/home/.bash_history" \
     --exclude="$base/home/.local/share/fish/fish_history" \
     --exclude="$base/home/.nix-data/.nix-portable/conf/fingerprint" \

@@ -78,6 +78,40 @@ must be copied over by hand.
 Inside the env: `update` re-applies the config, and `sandbox -- cmd` runs a
 command confined to the current directory (needs user namespaces).
 
+## Updating claude-code (and other inputs)
+
+claude-code comes from [numtide/llm-agents.nix](https://github.com/numtide/llm-agents.nix)
+and is pinned by `nix/flake.lock`. Its built-in auto-updater is disabled (the
+binary lives in the read-only Nix store), so update it through the flake:
+
+```bash
+./activate.sh --upgrade=llm-agents     # from the host
+# or, inside the env:
+nix flake update llm-agents --flake "path:$PORTABLE_REPO/nix" && update
+```
+
+Then commit `nix/flake.lock`. Note that `activate.sh` refuses to run from
+inside the env.
+
+### GitHub token (API rate limit)
+
+`nix flake update` queries the GitHub API, which allows only 60
+unauthenticated requests per hour **per IP**. On shared networks that runs out
+quickly (`HTTP error 403 … API rate limit exceeded`). The base makes Nix
+include `~/.config/nix/github-token.conf` if it exists, so put a token there
+once per machine (a classic token with **no scopes** is enough):
+
+```bash
+# in a real terminal, inside the env (outside it: ~/…/home/.config/nix/…)
+nvim ~/.config/nix/github-token.conf
+# contents (one line):
+access-tokens = github.com=ghp_yourtoken
+chmod 600 ~/.config/nix/github-token.conf
+```
+
+The file lives in the git-ignored `home/` and is excluded from
+`scripts/export.sh` tarballs.
+
 ## Neovim
 
 The NvChad config in `nix/config/nvim` is linked read-only into the env.
