@@ -112,6 +112,30 @@ chmod 600 ~/.config/nix/github-token.conf
 The file lives in the git-ignored `home/` and is excluded from
 `scripts/export.sh` tarballs.
 
+### GitHub CLI token
+
+`gh` uses a **separate** token, so the scope-less Nix token stays harmless if
+it leaks. Its wrapper exports `~/.config/gh/token` as `GH_TOKEN` unless
+`GH_TOKEN`/`GITHUB_TOKEN` is already set (without the file, `gh auth login`
+works as usual). gh is also git's credential helper for `https://github.com`,
+so HTTPS pushes use this token. Give it the `repo`, `read:org` and (to edit
+Actions files) `workflow` scopes:
+
+```bash
+nvim ~/.config/gh/token          # one line: ghp_yourtoken
+chmod 600 ~/.config/gh/token
+gh auth status
+```
+
+`token` and `hosts.yml` are excluded from `scripts/export.sh` tarballs.
+
+## Claude Code: no commit attribution
+
+Commits and PRs made in the env are the developer's sole responsibility. On
+every `update`, Home Manager merges `"attribution": {"commit": "", "pr": ""}`
+into `~/.claude/settings.json`, so Claude Code adds no `Co-Authored-By` or
+"Generated with Claude Code" lines. The rest of the file is left alone.
+
 ## Neovim
 
 The NvChad config in `nix/config/nvim` is linked read-only into the env.

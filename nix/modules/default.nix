@@ -5,6 +5,8 @@
     ./starship.nix
     ./tmux.nix
     ./git.nix
+    ./gh.nix
+    ./claude.nix
     ./neovim.nix
   ];
 }

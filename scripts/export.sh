@@ -95,6 +95,8 @@ else
     --exclude="$base/.git" \
     --exclude="$base/home/.cache" \
     --exclude="$base/home/.config/nix/github-token.conf" \
+    --exclude="$base/home/.config/gh/token" \
+    --exclude="$base/home/.config/gh/hosts.yml" \
     --exclude="$base/home/.bash_history" \
     --exclude="$base/home/.local/share/fish/fish_history" \
     --exclude="$base/home/.nix-data/.nix-portable/conf/fingerprint" \
